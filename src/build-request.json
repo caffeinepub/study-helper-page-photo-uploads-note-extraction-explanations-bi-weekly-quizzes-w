@@ -1,0 +1,39 @@
+{
+  "kind": "build_request",
+  "title": "Rename website branding to “ZenithStudy”",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-12",
+      "text": "Update the app’s displayed product/website name from “StudyHelper” to “ZenithStudy” everywhere it appears in the frontend branding, including the landing page header, authenticated layout header, image alt text used for the logo, and the HTML document <title> in frontend/index.html.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "Change the website name \"ZenithStudy\""
+        ]
+      },
+      "acceptanceCriteria": [
+        "On the public landing page, the header brand text reads “ZenithStudy” (not “StudyHelper”).",
+        "When signed in, the authenticated layout header brand text reads “ZenithStudy” (not “StudyHelper”).",
+        "The logo image alt text uses “ZenithStudy”.",
+        "The HTML <title> tag in frontend/index.html includes “ZenithStudy” and no longer uses the old product name.",
+        "The existing Google Search Console verification meta tag remains unchanged."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify immutable frontend paths listed in SYSTEM_CONTEXT.",
+    "Keep the existing <meta name=\"google-site-verification\" ...> tag in frontend/index.html exactly as-is (only change the site name/title branding)."
+  ],
+  "nonGoals": [
+    "Do not redesign the UI theme or layout beyond the minimal text/title/alt-text branding rename.",
+    "Do not replace or regenerate logo/hero images unless explicitly requested."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

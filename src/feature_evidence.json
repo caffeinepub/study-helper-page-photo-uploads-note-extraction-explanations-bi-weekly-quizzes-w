@@ -1,0 +1,27 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-update-the-app-s-displayed-product-website-name-from-studyhelper-to-zenithstudy-everywhere-it-appears-in-the-frontend-branding-including-the-landing-page-header-authenticated-layout-header-image-alt-text-used-for-the-logo-and-the-html-document-title-in-frontend-index-html",
+      "featureTitle": "Update the app’s displayed product/website name from “StudyHelper” to “ZenithStudy” everywhere it appears in the frontend branding, including the landing page header, authenticated layout header, image alt text used for the logo, and the HTML document <title> in frontend/index.html.",
+      "files": [
+        "frontend/index.html",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/pages/LandingPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

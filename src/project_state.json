@@ -1,0 +1,160 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 11,
+  "summary": "Study helper website where users upload photos of book pages; the system extracts key points, provides explanations, and schedules bi-weekly exams/quizzes with a points-based progress system.",
+  "architectural_notes": [
+    "Support adding site-wide <meta name=\"google-site-verification\" ...> in the frontend for Search Console ownership verification.",
+    "Update the Google Search Console verification meta tag in frontend/index.html to use the latest user-provided token: google-site-verification=LqntxHwO2_5OOvs8Ij0YM4Xgr6WpTmkUrWbF5cSNPHo (replacing the previous token)."
+  ],
+  "known_issues": [
+    "Site not yet discoverable via Google until domain is set and indexing/verification completes.",
+    "Current Google Search Console verification meta token in the app may be outdated; needs to be updated to the latest token provided by the user to complete verification/indexing."
+  ],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-implement-user-authentication-with-internet-identity-and-ensure-all-user-data-uploads-notes-quizzes-points-is-scoped-to-the-authenticated-user-principal",
+      "title": "Implement user authentication with Internet Identity and ensure all user data (uploads, notes, quizzes, points) is scoped to the authenticated user principal.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-an-upload-flow-that-accepts-photos-of-book-pages-stores-the-images-and-lists-uploaded-pages-per-user-with-metadata-title-subject-tag-created-date",
+      "title": "Create an upload flow that accepts photos of book pages, stores the images, and lists uploaded pages per user with metadata (title, subject/tag, created date).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-a-text-extraction-step-for-each-uploaded-page-that-lets-users-either-a-enter-paste-the-page-text-manually-or-b-mark-key-passages-manually-persist-the-extracted-text-selected-passages-for-later-note-generation",
+      "title": "Provide a “Text extraction” step for each uploaded page that lets users either (a) enter/paste the page text manually or (b) mark key passages manually; persist the extracted text/selected passages for later note generation.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-key-points-and-explanations-from-the-extracted-text-passages-using-deterministic-on-platform-logic-no-external-ai-services-and-display-results-in-a-clean-study-note-view-per-upload",
+      "title": "Generate “Key points” and “Explanations” from the extracted text/passages using deterministic, on-platform logic (no external AI services), and display results in a clean study-note view per upload.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-bi-weekly-exam-quiz-scheduler-per-user-that-determines-the-next-quiz-date-every-14-days-and-exposes-quiz-availability-in-the-ui-without-relying-on-background-jobs",
+      "title": "Implement a bi-weekly exam/quiz scheduler per user that determines the next quiz date (every 14 days) and exposes quiz availability in the UI without relying on background jobs.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-quizzes-from-the-user-s-stored-key-points-notes-for-selected-subjects-or-all-recent-uploads-support-taking-the-quiz-auto-grade-objective-questions-and-store-results-per-attempt",
+      "title": "Generate quizzes from the user’s stored key points/notes (for selected subjects or all recent uploads), support taking the quiz, auto-grade objective questions, and store results per attempt.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-points-based-progress-system-that-awards-points-for-quiz-performance-and-displays-progress-analytics-total-points-recent-scores-streak-consistency-indicator-if-applicable",
+      "title": "Implement a points-based progress system that awards points for quiz performance and displays progress analytics (total points, recent scores, streak/consistency indicator if applicable).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-coherent-consistent-visual-theme-for-the-app-colors-typography-spacing-component-styling-suitable-for-studying-use-english-for-all-user-facing-text",
+      "title": "Create a coherent, consistent visual theme for the app (colors, typography, spacing, component styling) suitable for studying; use English for all user-facing text.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-required-static-images-generated-assets-to-the-frontend-and-use-them-in-the-ui-e-g-landing-page-empty-states-without-routing-image-generation-through-the-backend",
+      "title": "Add required static images (generated assets) to the frontend and use them in the UI (e.g., landing page/empty states) without routing image generation through the backend.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-the-provided-google-search-console-verification-token-to-the-app-html-head-by-inserting-a-meta-name-google-site-verification-tag-in-frontend-index-html-use-the-exact-token-value-provided-by-the-user-google-site-verification-o0fuccpndnesos6apynsmop7yqmb8lmy3zhm3zdjxs0",
+      "title": "Add the provided Google Search Console verification token to the app HTML head by inserting a `<meta name=\"google-site-verification\" ...>` tag in `frontend/index.html`. Use the exact token value provided by the user: `google-site-verification=o0fUcCpnDNEsOS6apYnSMop7yqmb8lmY3ZHm3ZDjxs0`.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-google-search-console-verification-meta-tag-in-frontend-index-html-to-use-the-new-user-provided-token-value-google-site-verification-lqntxhwo2-5oovs8ij0ym4xgr6wptmkurwbf5csnpho-by-setting-meta-name-google-site-verification-content-lqntxhwo2-5oovs8ij0ym4xgr6wptmkurwbf5csnpho",
+      "title": "Update the Google Search Console verification meta tag in `frontend/index.html` to use the new user-provided token value `google-site-verification=LqntxHwO2_5OOvs8Ij0YM4Xgr6WpTmkUrWbF5cSNPHo` by setting `<meta name=\"google-site-verification\" content=\"LqntxHwO2_5OOvs8Ij0YM4Xgr6WpTmkUrWbF5cSNPHo\" />`.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-app-s-displayed-product-website-name-from-studyhelper-to-zenithstudy-everywhere-it-appears-in-the-frontend-branding-including-the-landing-page-header-authenticated-layout-header-image-alt-text-used-for-the-logo-and-the-html-document-title-in-frontend-index-html",
+      "title": "Update the app’s displayed product/website name from “StudyHelper” to “ZenithStudy” everywhere it appears in the frontend branding, including the landing page header, authenticated layout header, image alt text used for the logo, and the HTML document <title> in frontend/index.html.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Allow users to upload photos of book pages",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Extract key points from uploaded page images (OCR + summarization)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Generate clear notes and explanations based on extracted key points",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Provide scheduled exams/quizzes every two weeks",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Implement points system to track quiz/exam performance and progress",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Add Google Search Console verification meta tag to enable indexing (google-site-verification token provided)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Rename the website/app to \"ZenithStudy\" (update branding text such as site name/title where displayed)",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "ZenithStudy",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

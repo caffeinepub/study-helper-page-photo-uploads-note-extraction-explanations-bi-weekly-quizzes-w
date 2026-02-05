@@ -1,0 +1,35 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Rename frontend branding from StudyHelper to ZenithStudy",
+  "requirements": [
+    {
+      "id": "REQ-12",
+      "summary": "Rename all visible frontend branding and document title from “StudyHelper” to “ZenithStudy”, including logo alt text and preserving the Google Search Console verification meta tag.",
+      "acceptanceCriteria": [
+        "On the public landing page, the header brand text reads “ZenithStudy” (not “StudyHelper”).",
+        "When signed in, the authenticated layout header brand text reads “ZenithStudy” (not “StudyHelper”).",
+        "The logo image alt text uses “ZenithStudy”.",
+        "The HTML <title> tag in frontend/index.html includes “ZenithStudy” and no longer uses the old product name.",
+        "The existing Google Search Console verification meta tag remains unchanged."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Update the HTML <title> text to include “ZenithStudy” and remove the old “Study helper/StudyHelper” wording, while keeping the existing <meta name=\"google-site-verification\" ...> tag exactly unchanged."
+        },
+        {
+          "path": "frontend/src/pages/LandingPage.tsx",
+          "operation": "modify",
+          "description": "Update landing page header branding: change the displayed brand name text from “StudyHelper” to “ZenithStudy” and update the logo image alt text to “ZenithStudy” (do not change or regenerate any logo/hero assets)."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "modify",
+          "description": "Update authenticated layout header branding: change the displayed brand name text from “StudyHelper” to “ZenithStudy” and update the logo image alt text to “ZenithStudy” (do not change or regenerate any logo/hero assets)."
+        }
+      ]
+    }
+  ]
+}
